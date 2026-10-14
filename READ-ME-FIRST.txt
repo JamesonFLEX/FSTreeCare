@@ -1,0 +1,11 @@
+FLYING SQUIRREL TREE CARE - WEBSITE FILES
+
+UPLOAD TO GITHUB (and send index.html to the client):
+  index.html  = the finished, scrambled website
+  README.md   = repo description
+  .nojekyll   = tells GitHub Pages to serve the page as-is (hidden file)
+
+KEEP PRIVATE - do NOT upload to a public repo:
+  src.html    = readable, editable source of the site
+  logo.svg    = client logo
+  build.py    = rebuilds index.html from src.html + logo.svg (run: python3 build.py)
