@@ -10,16 +10,15 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-    "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+    "three": "./vendor/three/build/three.module.min.js",
+    "three/addons/": "./vendor/three/examples/jsm/",
+    "lenis": "./vendor/lenis/lenis.mjs"
   }
 }
 </script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/SVGLoader.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js" crossorigin>
+<link rel="modulepreload" href="./vendor/three/build/three.module.min.js" crossorigin>
+<link rel="modulepreload" href="./vendor/three/examples/jsm/loaders/SVGLoader.js" crossorigin>
+<link rel="modulepreload" href="./vendor/three/examples/jsm/environments/RoomEnvironment.js" crossorigin>
 <link href="fonts/fonts.css" rel="stylesheet">
 <script>history.scrollRestoration="manual";window.scrollTo(0,0);</script>
 <style>
@@ -1226,7 +1225,7 @@ placeFlat();addEventListener('resize',placeFlat);
   await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
   let THREE,SVGLoader,RoomEnvironment;
   try{THREE=await import('three');({SVGLoader}=await import('three/addons/loaders/SVGLoader.js'));({RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js'))}
-  catch(e){fail('three.js from cdn.jsdelivr.net',e);return fallback()}
+  catch(e){fail('three.js (self-hosted)',e);return fallback()}
   const tierName=()=>{const w=innerWidth;return w<768||(COARSE&&w<1024)?'mobile':COARSE||w<1280?'tablet':'desktop'};
   let tier=tierName();
   let renderer;
